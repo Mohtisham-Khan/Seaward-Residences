@@ -1,0 +1,44 @@
+[
+  {
+    "file": "assets/dawn.webp",
+    "url": "https://media.prettysites.io/products/mare-residences/v1/assets/dawn.webp",
+    "bytes": 194332,
+    "sha256": "72b323779d8768e28071f8dd960abcb41ac57caf40fc78dd04fc9ffcf1a9a919"
+  },
+  {
+    "file": "assets/day.webp",
+    "url": "https://media.prettysites.io/products/mare-residences/v1/assets/day.webp",
+    "bytes": 320050,
+    "sha256": "864341d793119e69426f52ef27c6d6cdc2e8729d1dc62e66e3a2c2818f91e807"
+  },
+  {
+    "file": "assets/dusk.webp",
+    "url": "https://media.prettysites.io/products/mare-residences/v1/assets/dusk.webp",
+    "bytes": 176064,
+    "sha256": "226a1b10db975413ad23133e032ae8d57a82f5487442d615c60b6f1d7d619a39"
+  },
+  {
+    "file": "assets/fonts/dm-serif-display-fdf61e20.woff2",
+    "url": "https://media.prettysites.io/products/mare-residences/v1/assets/fonts/dm-serif-display-fdf61e20.woff2",
+    "bytes": 24744,
+    "sha256": "fdf61e20fd2c0108e0ea28da4daca0035205b4b7fc031a3974b865b704de160a"
+  },
+  {
+    "file": "assets/fonts/inter-3100e775.woff2",
+    "url": "https://media.prettysites.io/products/mare-residences/v1/assets/fonts/inter-3100e775.woff2",
+    "bytes": 48256,
+    "sha256": "3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62"
+  },
+  {
+    "file": "assets/gold.webp",
+    "url": "https://media.prettysites.io/products/mare-residences/v1/assets/gold.webp",
+    "bytes": 255748,
+    "sha256": "5206757c9ba30080f7c0c864f1c9e60d103ae58219bd334492a373842519252f"
+  },
+  {
+    "file": "assets/night.webp",
+    "url": "https://media.prettysites.io/products/mare-residences/v1/assets/night.webp",
+    "bytes": 289346,
+    "sha256": "e81f079f3f0cab13a7efb38b8b62ece2a69ea8ff5f3de4ce5b43446454bc20a0"
+  }
+]

@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maré Residences · Eight floors above the sea</title>
+<link rel="icon" href="data:,">
+<style>
+@font-face { font-family: "DM Serif Display"; font-style: normal; font-weight: 400; font-display: swap; src: url(assets/fonts/dm-serif-display-fdf61e20.woff2) format("woff2"); }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 400; font-display: swap; src: url(assets/fonts/inter-3100e775.woff2) format("woff2"); }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 500; font-display: swap; src: url(assets/fonts/inter-3100e775.woff2) format("woff2"); }
+</style>
+<style>
+html, body { background: #0e1620; }
+:root {
+  --ink: #0e1620; --sand: #f3ece1; --sea: #2f6f86; --gold: #e8b765;
+  --serif: "DM Serif Display", Georgia, serif; --sans: "Inter", system-ui, sans-serif;
+  --ease: cubic-bezier(.22,1,.36,1);
+  /* building measured on the photos (fractions of 1536 x 1024): left 347px, right 1188px */
+  --bl: .226; --br: .773;
+}
+* { box-sizing: border-box; }
+body { margin: 0; overflow-x: clip; color: var(--sand); font: 400 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; }
+button, input, select { font: inherit; color: inherit; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+/* smooth scrolling layer (Lenis): lets the page keep native document scroll while easing the wheel */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis:not(.lenis-autoToggle).lenis-stopped { overflow: clip; }
+
+.nav { position: fixed; inset: 0 0 auto; z-index: 30; display: flex; align-items: center; gap: clamp(14px, 2.6vw, 36px); padding: 20px clamp(16px, 3.4vw, 48px); }
+.logo { font: 400 28px/1 var(--serif); text-decoration: none; margin-right: auto; }
+.nav ul { display: flex; gap: clamp(14px, 2.4vw, 32px); list-style: none; margin: 0; padding: 0; font-weight: 500; }
+.nav ul a { text-decoration: none; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border-radius: 999px; border: 0; background: var(--sand); color: var(--ink); font-weight: 500; text-decoration: none; cursor: pointer; transition: transform .25s var(--ease); }
+.btn:hover { transform: translateY(-2px); }
+.btn.dark { background: var(--ink); color: var(--sand); }
+
+/* one day on native scroll */
+.day-wrap { position: relative; height: 420svh; }
+.scene { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+.shot.day { opacity: var(--o-day, 0); }
+.shot.gold { opacity: var(--o-gold, 0); }
+.shot.dusk { opacity: var(--o-dusk, 0); }
+/* night with the windows lit, revealed from the ground up so the floors light one after another */
+.shot.night { -webkit-mask: linear-gradient(to top, #000 var(--lit, 0%), transparent calc(var(--lit, 0%) + 5%)); mask: linear-gradient(to top, #000 var(--lit, 0%), transparent calc(var(--lit, 0%) + 5%)); }
+.scene::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(14,22,32,.62), rgba(14,22,32,0) 42%), linear-gradient(rgba(14,22,32,.35), transparent 22%), linear-gradient(transparent 78%, rgba(14,22,32,.55)); }
+/* the sun lives in a box with the same cover geometry as the photos (object-position 50% 40%),
+   so its arc is measured in photo coordinates: horizon at 78.7%, building 22.6–77.3% x / 9% down */
+.sky { position: absolute; z-index: 1; left: 50%; width: max(100vw, 150svh); aspect-ratio: 3 / 2; transform: translateX(-50%); top: calc((100svh - max(100vw, 150svh) / 1.5) * .4); pointer-events: none; }
+.sun-clip { position: absolute; inset: 0; -webkit-mask: var(--sunmask) 0 0 / 100% 100%; mask: var(--sunmask) 0 0 / 100% 100%; }
+.sun { position: absolute; left: calc(var(--sx) * 100%); top: calc(var(--sy) * 100%); width: 3.4%; aspect-ratio: 1; border-radius: 50%; transform: translate(-50%, -50%); opacity: var(--so, 1);
+  background: radial-gradient(circle, #fffdf4 0 38%, var(--sc) 62%, transparent 72%);
+  box-shadow: 0 0 22px 8px color-mix(in oklab, var(--sc) 75%, transparent); }
+/* the wide glow is not masked (a soft light can spill past the roof line); it dims while the disc is hidden */
+.halo { position: absolute; left: calc(var(--sx) * 100%); top: calc(var(--sy) * 100%); width: 34%; aspect-ratio: 1; border-radius: 50%; transform: translate(-50%, -50%); pointer-events: none; opacity: calc(var(--so, 1) * var(--ho, 1));
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--sc) 55%, transparent), color-mix(in oklab, var(--sc) 18%, transparent) 45%, transparent); mix-blend-mode: screen; }
+.glint { position: absolute; left: calc(var(--sx) * 100%); top: 79%; width: 5%; height: 16%; transform: translateX(-50%); opacity: var(--go, 0); filter: blur(6px);
+  background: repeating-linear-gradient(transparent 0 6px, color-mix(in oklab, var(--sc) 80%, white) 6px 9px); -webkit-mask: linear-gradient(#000, transparent); mask: linear-gradient(#000, transparent); }
+/* no seam: at the end of the day the scene fades into the colour of the floor picker */
+.scene::before { content: ""; position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; height: 30svh; pointer-events: none; opacity: var(--fade, 0); background: linear-gradient(rgba(14,22,32,0), var(--ink) 90%); }
+.copy { position: absolute; z-index: 3; left: clamp(16px, 4vw, 56px); top: 50%; transform: translateY(-50%); width: min(380px, 27vw); }
+.clock { display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px; border-radius: 999px; background: rgba(243,236,225,.16); backdrop-filter: blur(8px); font-weight: 500; font-variant-numeric: tabular-nums; }
+.clock i { width: 10px; height: 10px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 12px var(--gold); }
+/* all four lines share one grid cell, so the block is as tall as the longest one and the button never overlaps */
+.lines { display: grid; margin-top: 22px; }
+.line { grid-area: 1 / 1; opacity: 0; transform: translateY(24px); transition: opacity .6s, transform .8s var(--ease); }
+.line.on { opacity: 1; transform: none; }
+.line h1, .line h2 { font: 400 clamp(42px, 4.6vw, 76px)/1 var(--serif); margin: 0; text-shadow: 0 4px 30px rgba(0,0,0,.35); }
+.line p { margin: 16px 0 0; font-size: 18px; text-shadow: 0 2px 16px rgba(0,0,0,.5); }
+.copy .btn { margin-top: 22px; opacity: var(--cta, 0); pointer-events: auto; }
+.progress { position: absolute; z-index: 3; left: clamp(16px, 4vw, 56px); right: clamp(16px, 4vw, 56px); bottom: 28px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; font-weight: 500; font-size: 14px; }
+.progress span { padding-top: 10px; border-top: 2px solid rgba(243,236,225,.3); opacity: .7; transition: opacity .4s, border-color .4s; }
+.progress span.on { border-color: var(--sand); opacity: 1; }
+
+/* choose your floor */
+.floors { padding: clamp(80px, 10vw, 140px) clamp(16px, 4vw, 56px); background: var(--ink); }
+.floors-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-bottom: 36px; }
+h2.big { font: 400 clamp(46px, 6vw, 96px)/1 var(--serif); margin: 0; }
+.floors-head p { color: rgba(243,236,225,.7); margin: 0; max-width: 420px; }
+.picker { display: grid; grid-template-columns: 1fr 360px; gap: clamp(20px, 3vw, 40px); align-items: start; }
+.photo { position: relative; border-radius: 6px; overflow: hidden; aspect-ratio: 1536 / 1024; }
+.photo img { width: 100%; height: 100%; object-fit: cover; }
+.band { position: absolute; left: calc(var(--bl) * 100%); width: calc((var(--br) - var(--bl)) * 100%); border: 0; padding: 0; background: transparent; cursor: pointer; transition: background .3s, box-shadow .3s; }
+.band:hover, .band[aria-pressed="true"], .band:focus-visible { background: rgba(232,183,101,.28); box-shadow: inset 0 0 0 2px var(--gold), 0 0 40px rgba(232,183,101,.45); }
+.band b { position: absolute; right: calc(100% + 12px); top: 50%; transform: translateY(-50%); padding: 2px 10px; border-radius: 999px; background: var(--sand); color: var(--ink); font: 500 13px/1.6 var(--sans); opacity: 0; transition: opacity .3s; white-space: nowrap; }
+.band:hover b, .band[aria-pressed="true"] b { opacity: 1; }
+.card { position: sticky; top: 100px; padding: 28px; border-radius: 6px; background: #152231; }
+.card small { color: var(--gold); font-weight: 500; font-size: 15px; }
+.card h3 { font: 400 44px/1.05 var(--serif); margin: 6px 0 18px; }
+.card dl { display: grid; grid-template-columns: auto 1fr; gap: 10px 18px; margin: 0 0 22px; }
+.card dt { color: rgba(243,236,225,.6); }
+.card dd { margin: 0; font-weight: 500; }
+.card .price { font: 400 34px/1 var(--serif); margin-bottom: 20px; }
+.done { margin: 14px 0 0; color: var(--gold); }
+.chips { display: none; }
+footer { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 28px clamp(16px, 4vw, 56px); background: var(--ink); border-top: 1px solid rgba(243,236,225,.12); color: rgba(243,236,225,.6); }
+footer strong { font: 400 22px/1 var(--serif); color: var(--sand); }
+
+@media (max-width: 900px) {
+  .nav ul { display: none; }
+  .copy { top: 96px; transform: none; width: auto; right: 16px; }
+  .shot { object-position: 50% 50%; }
+  .scene::after { background: linear-gradient(rgba(14,22,32,.6), rgba(14,22,32,0) 55%); }
+  .progress { font-size: 12px; }
+  .picker { grid-template-columns: 1fr; }
+  .band b { display: none; }
+  /* floor bands are too thin to tap on a phone, so the floors also get 44px number buttons */
+  .chips { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; margin-top: 10px; }
+  .chips button { min-height: 44px; border: 1px solid rgba(243,236,225,.3); border-radius: 6px; background: none; font-weight: 500; }
+  .chips button[aria-pressed="true"] { background: var(--gold); color: var(--ink); border-color: var(--gold); }
+  .card { position: static; }
+}
+@media (prefers-reduced-motion: reduce) { .line, .btn, .band { transition: none; } }
+</style>
+</head>
+<body>
+<header class="nav">
+  <a class="logo" href="#top">Maré</a>
+  <ul><li><a href="#floors">Apartments</a></li><li><a href="#floors">Floors</a></li><li><a href="#floors">Viewings</a></li></ul>
+  <a class="btn" href="#floors">Choose a floor</a>
+</header>
+
+<main id="top">
+  <div class="day-wrap" id="dayWrap">
+    <section class="scene" aria-label="A day at Maré Residences">
+      <img class="shot dawn" src="assets/dawn.webp" alt="Maré Residences at dawn above a calm sea" width="1536" height="1024">
+      <img class="shot day" src="assets/day.webp" alt="" width="1536" height="1024">
+      <img class="shot gold" src="assets/gold.webp" alt="" width="1536" height="1024">
+      <img class="shot dusk" src="assets/dusk.webp" alt="" width="1536" height="1024">
+      <img class="shot night" src="assets/night.webp" alt="" width="1536" height="1024">
+      <div class="sky" aria-hidden="true"><div class="halo"></div><div class="glint"></div><div class="sun-clip"><div class="sun"></div></div></div>
+      <div class="copy">
+        <span class="clock"><i></i><span id="clock">06:40</span></span>
+        <div class="lines">
+          <div class="line on"><h1>Wake up to the sea</h1><p>Eight floors on a low cliff above the bay. Every flat faces the water.</p></div>
+          <div class="line"><h2>Long days outside</h2><p>Deep balconies with wooden screens, shade at noon and room for a table.</p></div>
+          <div class="line"><h2>Golden hour on every balcony</h2><p>The sun sets over the bay, straight in front of the building.</p></div>
+          <div class="line"><h2>Home when the lights come on</h2><p>Twenty-nine flats, from one bedroom to the penthouse.</p></div>
+        </div>
+        <a class="btn" href="#floors">Choose your floor</a>
+      </div>
+      <div class="progress" aria-hidden="true"><span class="on">Dawn</span><span>Midday</span><span>Golden hour</span><span>Night</span></div>
+    </section>
+  </div>
+
+  <section class="floors" id="floors">
+    <div class="floors-head"><h2 class="big">Choose your floor</h2><p>Point at a floor on the building to see what is on it. Prices are for the smallest flat on that floor.</p></div>
+    <div class="picker">
+      <div><div class="photo" id="photo"><img src="assets/night.webp" alt="Maré Residences at night, all eight floors lit" loading="lazy" width="1536" height="1024"></div><div class="chips" id="chips" aria-label="Floors"></div></div>
+      <aside class="card" aria-live="polite">
+        <small id="fNo">Floor 8</small>
+        <h3 id="fType">Penthouse</h3>
+        <dl><dt>Size</dt><dd id="fSize"></dd><dt>Bedrooms</dt><dd id="fBeds"></dd><dt>Outside</dt><dd id="fOut"></dd><dt>Flats on floor</dt><dd id="fCount"></dd></dl>
+        <div class="price" id="fPrice"></div>
+        <button class="btn" type="button" id="view">Request a viewing</button>
+        <p class="done" id="done" hidden></p>
+      </aside>
+    </div>
+  </section>
+</main>
+<footer><strong>Maré Residences</strong><span>Demo brand · prices and sizes are sample content</span></footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const root = document.documentElement, wrap = $('dayWrap');
+const lines = [...document.querySelectorAll('.line')], marks = [...document.querySelectorAll('.progress span')];
+const clamp01 = v => Math.max(0, Math.min(1, v)), seg = (p, a, b) => clamp01((p - a) / (b - a));
+// clock follows the photos: 06:40 dawn, 13:00 midday, 19:30 golden hour, 21:10 dark, 22:30 all lights on
+const STOPS = [[0, 400], [.275, 780], [.55, 1170], [.66, 1270], [1, 1350]];
+const time = p => {
+  let k = 1; while (k < STOPS.length - 1 && p > STOPS[k][0]) k++;
+  const [p0, m0] = STOPS[k - 1], [p1, m1] = STOPS[k], m = Math.round(m0 + (m1 - m0) * clamp01((p - p0) / (p1 - p0)));
+  return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+};
+let phase = -1;
+function frame() {
+  const total = wrap.offsetHeight - innerHeight, p = clamp01(-wrap.getBoundingClientRect().top / total);
+  // short cross-fades, long holds: each time of day stays clearly itself for a while
+  root.style.setProperty('--o-day', seg(p, .15, .24).toFixed(3));
+  root.style.setProperty('--o-gold', seg(p, .4, .48).toFixed(3));
+  root.style.setProperty('--o-dusk', seg(p, .57, .63).toFixed(3));
+  // the sun rises at the left horizon, peaks over the roof at midday and sets behind the trees on the right
+  const t = seg(p, 0, .55), up = Math.sin(Math.PI * t);
+  const sx = .05 + .9 * t;
+  root.style.setProperty('--sx', sx.toFixed(4));
+  // halo dims behind the building (disc hidden between its edges, below the roof)
+  const behind = sx > .226 && sx < .773 && (.79 - .725 * up) > .09;
+  root.style.setProperty('--ho', behind ? .35 : 1);
+  root.style.setProperty('--sy', (.79 - .725 * up).toFixed(4)); // peak at 6.5% from the top, just above the roof
+  const warm = 1 - up; // low sun = deep orange, high sun = near white
+  root.style.setProperty('--sc', `rgb(255, ${Math.round(240 - 150 * warm)}, ${Math.round(200 - 170 * warm)})`);
+  root.style.setProperty('--so', (1 - seg(p, .55, .6)).toFixed(3));
+  root.style.setProperty('--go', ((.25 + .65 * warm) * (1 - seg(p, .52, .58))).toFixed(3));
+  // windows light up from the foot of the building (26% from the bottom) to the roof (91%), floor by floor
+  // (hidden until dusk: first the sea and rocks, then the floors from 26% up)
+  root.style.setProperty('--lit', (-6 + 26 * seg(p, .62, .66) + 76 * seg(p, .66, .92)).toFixed(1) + '%');
+  root.style.setProperty('--cta', seg(p, .86, .95).toFixed(3));
+  $('clock').textContent = time(p);
+  const ph = p < .2 ? 0 : p < .44 ? 1 : p < .6 ? 2 : 3; // follows the photo that is on screen
+  root.style.setProperty('--fade', seg(p, .9, 1).toFixed(3));
+  if (ph !== phase) { phase = ph; lines.forEach((l, k) => l.classList.toggle('on', k === ph)); marks.forEach((m, k) => m.classList.toggle('on', k <= ph)); }
+}
+// the sun is hidden behind the building, the trees on the right and below the horizon (photo coordinates, 1536 x 1024)
+{
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1536 1024' preserveAspectRatio='none'><path fill-rule='evenodd' d='M0 0H1536V806H0Z M347 92H1188V806H347Z M1160 806L1180 640L1260 590L1340 560L1420 490L1480 470L1536 480V806Z M190 806L240 700L300 680L347 690V806Z'/></svg>`;
+  root.style.setProperty('--sunmask', `url("data:image/svg+xml,${encodeURIComponent(svg)}")`);
+}
+addEventListener('scroll', () => requestAnimationFrame(frame), { passive: true });
+addEventListener('resize', frame); frame();
+
+// floors: bottom (1) to top (8), sample content
+const FLOORS = Array.from({ length: 8 }, (_, k) => {
+  const f = k + 1;
+  if (f === 8) return { t: 'Penthouse', s: '186 m²', b: '3 + study', o: 'Roof terrace 90 m²', n: 1, p: 1450000 };
+  if (f >= 6) return { t: 'Three bedrooms', s: '128 m²', b: '3', o: 'Wrap-around balcony', n: 3, p: 820000 + (f - 6) * 40000 };
+  if (f >= 3) return { t: 'Two bedrooms', s: '94 m²', b: '2', o: 'Balcony 18 m²', n: 4, p: 590000 + (f - 3) * 30000 };
+  return { t: 'One bedroom', s: '58 m²', b: '1', o: f === 1 ? 'Garden 40 m²' : 'Balcony 12 m²', n: 5, p: 360000 + (f - 1) * 20000 };
+});
+// ponytail: slab lines measured once on the photo (fractions of its 1024 px height), roof first; re-measure if the photos change
+const LINES = [.098, .179, .257, .335, .413, .49, .567, .645, .723];
+const photo = $('photo'), N = FLOORS.length;
+FLOORS.forEach((fl, k) => {
+  const f = k + 1, top = LINES[N - f], bottom = LINES[N + 1 - f], b = document.createElement('button');
+  b.className = 'band'; b.type = 'button'; b.style.top = top * 100 + '%'; b.style.height = (bottom - top) * 100 + '%';
+  b.setAttribute('aria-label', `Floor ${f}, ${fl.t}`); b.innerHTML = `<b>Floor ${f}</b>`;
+  const pick = () => show(f); b.addEventListener('mouseenter', pick); b.addEventListener('focus', pick); b.addEventListener('click', pick);
+  photo.append(b);
+});
+const bands = [...photo.querySelectorAll('.band')];
+$('chips').innerHTML = FLOORS.map((_, k) => `<button type="button" data-f="${k + 1}" aria-label="Floor ${k + 1}">${k + 1}</button>`).join('');
+const chips = [...document.querySelectorAll('#chips button')];
+chips.forEach(c => c.onclick = () => show(+c.dataset.f));
+function show(f) {
+  const fl = FLOORS[f - 1];
+  $('fNo').textContent = `Floor ${f}`; $('fType').textContent = fl.t; $('fSize').textContent = fl.s; $('fBeds').textContent = fl.b; $('fOut').textContent = fl.o;
+  $('fCount').textContent = fl.n; $('fPrice').textContent = 'from €' + fl.p.toLocaleString('en-GB');
+  bands.forEach((b, k) => b.setAttribute('aria-pressed', k === f - 1)); chips.forEach((c, k) => c.setAttribute('aria-pressed', k === f - 1));
+  $('done').hidden = true; cur = f;
+}
+let cur = 8; show(8);
+$('view').onclick = () => { const d = $('done'); d.hidden = false; d.textContent = `Viewing request for floor ${cur} noted. This is a demo, so nothing was sent.`; };
+</script>
+<script type="module">
+// whole-page smooth scroll: 0.65 wheel multiplier makes every wheel notch travel ~35% less,
+// with a soft eased catch-up. Touch stays native, and reduced-motion users get plain scrolling.
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  import('./vendor/lenis.mjs').then(({ default: Lenis }) => {
+    const lenis = new Lenis({ duration: 1.05, wheelMultiplier: 0.65, smoothWheel: true, syncTouch: false });
+    const raf = t => { lenis.raf(t); requestAnimationFrame(raf); };
+    requestAnimationFrame(raf);
+    document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+      const id = a.getAttribute('href');
+      const target = id.length > 1 && document.querySelector(id);
+      if (target) { e.preventDefault(); lenis.scrollTo(target); }
+    }));
+  }).catch(err => console.error('Smooth scroll failed to load', err));
+}
+</script>
+</body>
+</html>
