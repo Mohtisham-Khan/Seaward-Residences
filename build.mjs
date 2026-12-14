@@ -16,4 +16,4 @@ for (const file of ['index.html', 'dmserifdisplay-OFL.txt', 'inter-OFL.txt', 've
   await mkdir(dirname(fileURLToPath(destination)), { recursive: true });
   await copyFile(new URL(file, import.meta.url), destination);
 }
-console.log('Built Maré Residences in dist');
+console.log('Built Seaward Residences in dist');
